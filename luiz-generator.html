@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ルイズコピペジェネレーター</title><style>*{box-sizing:border-box}body{font:15px system-ui;background:#fff7fa;color:#382c35;margin:0}main{max-width:850px;margin:40px auto;padding:24px}h1{font-size:26px}small{color:#a45c79;letter-spacing:2px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:24px 0}label{display:grid;gap:6px}input,select,textarea,button{font:inherit;border:1px solid #e4cbd6;border-radius:8px;padding:10px;background:white;color:inherit}textarea{width:100%;height:440px;line-height:1.8;resize:vertical}button{cursor:pointer;margin:8px 5px 0 0}button:first-child{background:#b64e78;color:white}#count{float:right}</style><main><small>KUNKA KUNKA GENERATOR</small><h1>ルイズコピペジェネレーター ♡</h1><p>推しへの想いを、コピペに。</p><div class="fields" id="fields"></div><label>バージョン<select id="version"><option value="popular">流通版</option><option value="original">原文版</option></select></label><p>生成結果 <span id="count"></span></p><textarea id="result"></textarea><div><button id="copy">全文コピー</button><button id="save">TXT保存</button><button id="reset">リセット</button></div></main><script>
+const $=id=>document.getElementById(id);const fields=[['name','キャラクター名','ルイズ'],['full','フルネーム','ルイズ・フランソワーズ'],['hair','髪の色','桃色ブロンド'],['world','作品の舞台','ハルケギニア'],['other1','その他のキャラ①','ケティ'],['other2','その他のキャラ②','アン様'],['other3','その他のキャラ③','シエスタ'],['other4','その他のキャラ④','アンリエッタ'],['other5','その他のキャラ⑤','タバサ']];for(const [id,label,value] of fields){const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.id=id;i.value=value;l.append(i);$('fields').append(l);i.oninput=generate;}
+const template=`{name}！{name}！{name}！{name}ぅぅうううわぁああああああああああああああああああああああん！！！
+
+あぁああああ…ああ…あっあっー！あぁああああああ！！！{name}{name}{name}ぅううぁわぁああああ！！！
+
+あぁクンカクンカ！クンカクンカ！スーハースーハー！スーハースーハー！いい匂いだなぁ…くんくん
+
+んはぁっ！{full}たんの{hair}の髪をクンカクンカしたいお！クンカクンカ！あぁあ！！
+
+間違えた！モフモフしたいお！モフモフ！モフモフ！髪髪モフモフ！カリカリモフモフ…きゅんきゅんきゅい！！
+
+小説{novel}巻の{name}たんかわいかったよぅ！！あぁぁああ…あああ…あっあぁああああ！！ふぁぁあああんんっ！！
+
+アニメ2期{anime}良かったね{name}たん！あぁあああああ！かわいい！{name}たん！かわいい！あっああぁああ！
+
+コミック{comic}巻も発売されて嬉し…いやぁああああああ！！！にゃああああああああん！！ぎゃああああああああ！！
+
+ぐあああああああああああ！！！コミックなんて現実じゃない！！！！あ…小説もアニメもよく考えたら…
+
+{spaced} ち ゃ ん は 現実 じ ゃ な い？にゃあああああああああああああん！！うぁああああああああああ！！
+
+そんなぁああああああ！！いやぁぁぁあああああああああ！！はぁああああああん！！{world}ぁあああああ！！
+
+この！ちきしょー！やめてやる！！現実なんかやめ…て…え！？見…てる？表紙絵の{name}ちゃんが僕を見てる？
+
+表紙絵の{name}ちゃんが僕を見てるぞ！{name}ちゃんが僕を見てるぞ！挿絵の{name}ちゃんが僕を見てるぞ！！
+
+アニメの{name}ちゃんが僕に話しかけてるぞ！！！よかった…世の中まだまだ捨てたモンじゃないんだねっ！
+
+いやっほぉおおおおおおお！！！僕には{name}ちゃんがいる！！やったよ{other1}！！ひとりでできるもん！！！
+
+あ、コミックの{name}ちゃあああああああああああああああん！！いやぁあああああああああああああああ！！！！
+
+あっあんああっああんあ{other2}ぁあ！！{stutter}、{other3}！！{other4}ぁああああああ！！！{other5}ぁあああ！！
+
+ううっうぅうう！！俺の想いよ{name}へ届け！！{world}の{name}へ届け！{ending}`;
+function count(){$('count').textContent=Array.from($('result').value).length+'文字'}function generate(){const v=Object.fromEntries(fields.map(([id])=>[id,$(id).value]));const o=$('version').value==='original';Object.assign(v,{spaced:Array.from(v.name).join(' '),novel:o?'10':'12',comic:o?'1':'2',anime:o?'決まって':'放送されて',stutter:Array.from(v.other3)[0]||'',ending:o?'俺は実はサイト萌えなんだっ!!':''});let s=template.replace(/\{(\w+)\}/g,(_,k)=>v[k]??'');if(o)s=s.replaceAll('！','!').replaceAll('？','?');$('result').value=s;count()}
+$('version').onchange=()=>{const a=$('version').value==='original'?['ケティ','アン様','セイバー','シャナ','ヴィルヘルミナ']:fields.slice(4).map(f=>f[2]);a.forEach((v,i)=>$('other'+(i+1)).value=v);generate()};$('result').oninput=count;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').value);$('copy').textContent='コピーしました！'}catch(e){$('result').select();$('copy').textContent=document.execCommand('copy')?'コピーしました！':'Ctrl+Cでコピー'}setTimeout(()=>$('copy').textContent='全文コピー',2000)};$('save').onclick=()=>{const u=URL.createObjectURL(new Blob([$('result').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=$('name').value+'コピペ.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('reset').onclick=()=>{fields.forEach(([id,l,v])=>$(id).value=v);$('version').value='popular';generate()};generate();</script></html>
